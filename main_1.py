@@ -7,7 +7,6 @@ sentences = [
     "You like bananas",
     "We like oranges",
     "They eat apples",
-    "I eat bananas",
     "I play football",
     "I read book",
     "I eat cherry",
@@ -112,4 +111,4 @@ def predict(sent):
 
     return full_sent
 
-print(predict("I eat"))
+print(predict("You eat"))

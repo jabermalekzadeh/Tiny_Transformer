@@ -7,7 +7,6 @@ sentences = [
     "You like bananas",
     "We like oranges",
     "They eat apples",
-    "I eat bananas",
     "I play football",
     "I read book",
     "I eat cherry",
@@ -39,7 +38,7 @@ class TinyTrns(nn.Module):
         super().__init__()
         self.embed = nn.Embedding(n_vocb, d_mdl)
         self.post = nn.Parameter(torch.randn(n_Tok, d_mdl))
-        self.attn = nn.MultiheadAttention(d_mdl, num_heads= 1, batch_first= True)
+        self.attn = nn.MultiheadAttention(d_mdl, num_heads= 4, batch_first= True)
         self.ffn = nn.Sequential(
             nn.Linear(d_mdl,64),
             nn.ReLU(),
@@ -61,7 +60,7 @@ class TinyTrns(nn.Module):
     
 model = TinyTrns(len(vocab))
 optimizer = torch.optim.AdamW(model.parameters(), lr = 1e-3)
-epochs = 2000
+epochs = 500
 for epoch in range(epochs):
     cn, tg = random.choice(pairs)
     x = torch.tensor(cn).unsqueeze(0)
@@ -85,5 +84,5 @@ def predict(sent):
     print(f" {sent} {pred_wrd}")
     return 
 
-sent = "I eat"
+sent = "You eat"
 predict(sent)
