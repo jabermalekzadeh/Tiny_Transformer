@@ -7,7 +7,14 @@ sentences = [
     "You like bananas",
     "We like oranges",
     "They eat apples",
-    "I eat bananas"
+    "I eat bananas",
+    "I play football",
+    "I read book",
+    "I eat cherry",
+    "I speak English",
+    "I drink water",
+    "I drink wine",
+    "I order tea"
 ]
 
 vocab = sorted({w for s in sentences for w in s.split()})
@@ -26,7 +33,6 @@ for s in sentences:
         cntx = [stoi.get(swi) for swi in sw[:i]]
         trgt = stoi.get(sw[i])
         pairs.append((cntx,trgt))
-print(pairs)
 
 class TinyTrns(nn.Module):
     def __init__(self, n_vocb = 15, d_mdl = 16, n_Tok = 4):
@@ -79,5 +85,5 @@ def predict(sent):
     print(f" {sent} {pred_wrd}")
     return 
 
-sent = "We like"
+sent = "I eat"
 predict(sent)

@@ -33,14 +33,17 @@ for s in sentences:
         cntx = [stoi.get(swi) for swi in sw[:i]]
         trgt = stoi.get(sw[i])
         pairs.append((cntx,trgt))
+
+
 class TinyGptNew(nn.Module):
     def __init__(self, n_vocab = len(vocab), d_model = 16, n_Tock = 2):
         super().__init__()
+        self.d_model = d_model
         self.embd = nn.Embedding(n_vocab, d_model)
         self.embd_pos = nn.Parameter(torch.randn(n_Tock, d_model))
         self.lin1 = nn.Linear(d_model, d_model)
         self.relu = nn.Softplus()
-        self.lin2 = nn.Linear(d_model,d_model)
+        self.lin2 = nn.Linear(n_Tock*d_model,n_Tock*d_model)
         self.ffn = nn.Sequential(
             nn.Linear(d_model, 86),
             nn.ReLU(),
@@ -50,16 +53,28 @@ class TinyGptNew(nn.Module):
         self.linNor2 = nn.LayerNorm(d_model)
         self.head = nn.Linear(d_model, n_vocab)
 
+
+    
     def forward(self, x):
         B, T = x.shape
+        Tmax = 2
+        
+
         h_emb = self.embd(x)
         h_pos = self.embd_pos[:T]
         h = h_emb + h_pos
 
         h2 = self.lin1(h)
-        hp = self.relu(h2)
+        hp1 = self.relu(h2)
+        if T < Tmax:
+            pad_len = Tmax-T
+            hp1 = F.pad(hp1, (0,0,0,pad_len),value=0.001)
+        # hpl = hp
+        hp = hp1.view(B,Tmax * self.d_model)
         hpl = torch.log(hp)
-        hpl = self.lin2(hpl)
+        hpl1 = self.lin2(hpl)
+        # hpe = hpl
+        hpl = hpl1[:, :T * self.d_model].view(B,T,self.d_model)
         hpe = torch.exp(hpl)
         h = self.linNor1(hpe+h)
 
@@ -71,7 +86,7 @@ class TinyGptNew(nn.Module):
 model = TinyGptNew()
 optimizer = torch.optim.AdamW(model.parameters(), lr = 1e-3)
 
-epochs = 6000
+epochs = 2000
 for epoch in range(epochs):
     xt, yt = random.choice(pairs)
     xt = torch.tensor(xt).unsqueeze(0)
