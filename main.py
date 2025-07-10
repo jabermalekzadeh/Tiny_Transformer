@@ -81,9 +81,3 @@ def predict(sent):
 
 sent = "We like"
 predict(sent)
-
-
-
-        
-
-        
