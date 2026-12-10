@@ -1,0 +1,691 @@
+{
+  "context_tokens": 32,
+  "splits": {
+    "TinyStories 10k": {
+      "local_file": "data/tinystories_10k.txt",
+      "sha256": "68a280776dbd32c06d2c1aeec6273cc1dee0379e7a4c7a3415baa7c49649394f",
+      "validation_lines": 10000,
+      "validation_tokens": 374272
+    },
+    "TinyStories 30k": {
+      "local_file": "data/tinystories_30k.txt",
+      "sha256": "7c79db9898a2609dafb7b341841664f9437bb745da906edd2d26d3cafb99613b",
+      "validation_lines": 10000,
+      "validation_tokens": 431168
+    }
+  },
+  "runs": [
+    {
+      "split": "TinyStories 10k",
+      "label": "Standard attention",
+      "model": "attention",
+      "run": "Method_21",
+      "local_checkpoint": "Research/results/Method_21/checkpoint_final_epoch029.pt",
+      "parameters": 19799569,
+      "checkpoint_validation": {
+        "loss_nats_per_token": 3.22577,
+        "perplexity": 25.17289,
+        "top1_accuracy": 0.38298,
+        "top5_accuracy": 0.64323
+      },
+      "logged_validation_history": [
+        {
+          "epoch": 1,
+          "perplexity": 56.585775
+        },
+        {
+          "epoch": 2,
+          "perplexity": 41.360793
+        },
+        {
+          "epoch": 3,
+          "perplexity": 36.612151
+        },
+        {
+          "epoch": 4,
+          "perplexity": 33.958933
+        },
+        {
+          "epoch": 5,
+          "perplexity": 31.93908
+        },
+        {
+          "epoch": 6,
+          "perplexity": 30.725996
+        },
+        {
+          "epoch": 7,
+          "perplexity": 30.225412
+        },
+        {
+          "epoch": 8,
+          "perplexity": 29.467597
+        },
+        {
+          "epoch": 9,
+          "perplexity": 28.928196
+        },
+        {
+          "epoch": 10,
+          "perplexity": 28.416964
+        },
+        {
+          "epoch": 11,
+          "perplexity": 28.06299
+        },
+        {
+          "epoch": 12,
+          "perplexity": 27.598893
+        },
+        {
+          "epoch": 13,
+          "perplexity": 27.204129
+        },
+        {
+          "epoch": 14,
+          "perplexity": 26.913728
+        },
+        {
+          "epoch": 15,
+          "perplexity": 26.718145
+        },
+        {
+          "epoch": 16,
+          "perplexity": 26.493709
+        },
+        {
+          "epoch": 17,
+          "perplexity": 26.240292
+        },
+        {
+          "epoch": 18,
+          "perplexity": 26.043085
+        },
+        {
+          "epoch": 19,
+          "perplexity": 25.859212
+        },
+        {
+          "epoch": 20,
+          "perplexity": 25.745353
+        },
+        {
+          "epoch": 21,
+          "perplexity": 25.55829
+        },
+        {
+          "epoch": 22,
+          "perplexity": 25.466411
+        },
+        {
+          "epoch": 23,
+          "perplexity": 25.381288
+        },
+        {
+          "epoch": 24,
+          "perplexity": 25.293736
+        },
+        {
+          "epoch": 25,
+          "perplexity": 25.272483
+        },
+        {
+          "epoch": 26,
+          "perplexity": 25.211152
+        },
+        {
+          "epoch": 27,
+          "perplexity": 25.19671
+        },
+        {
+          "epoch": 28,
+          "perplexity": 25.192655
+        },
+        {
+          "epoch": 29,
+          "perplexity": 25.185589
+        },
+        {
+          "epoch": 30,
+          "perplexity": 25.185633
+        }
+      ]
+    },
+    {
+      "split": "TinyStories 10k",
+      "label": "Complex-valued mixer",
+      "model": "complex",
+      "run": "Method_24",
+      "local_checkpoint": "Research/results/Method_24/checkpoint_final_epoch029.pt",
+      "parameters": 20094481,
+      "checkpoint_validation": {
+        "loss_nats_per_token": 3.19807,
+        "perplexity": 24.48534,
+        "top1_accuracy": 0.38801,
+        "top5_accuracy": 0.64704
+      },
+      "logged_validation_history": [
+        {
+          "epoch": 1,
+          "perplexity": 69.540027
+        },
+        {
+          "epoch": 2,
+          "perplexity": 47.319375
+        },
+        {
+          "epoch": 3,
+          "perplexity": 39.184044
+        },
+        {
+          "epoch": 4,
+          "perplexity": 34.892878
+        },
+        {
+          "epoch": 5,
+          "perplexity": 32.409734
+        },
+        {
+          "epoch": 6,
+          "perplexity": 31.017414
+        },
+        {
+          "epoch": 7,
+          "perplexity": 29.575995
+        },
+        {
+          "epoch": 8,
+          "perplexity": 29.153534
+        },
+        {
+          "epoch": 9,
+          "perplexity": 29.015563
+        },
+        {
+          "epoch": 10,
+          "perplexity": 28.254524
+        },
+        {
+          "epoch": 11,
+          "perplexity": 27.837087
+        },
+        {
+          "epoch": 12,
+          "perplexity": 27.217293
+        },
+        {
+          "epoch": 13,
+          "perplexity": 26.915263
+        },
+        {
+          "epoch": 14,
+          "perplexity": 26.562316
+        },
+        {
+          "epoch": 15,
+          "perplexity": 26.306759
+        },
+        {
+          "epoch": 16,
+          "perplexity": 26.034082
+        },
+        {
+          "epoch": 17,
+          "perplexity": 25.719348
+        },
+        {
+          "epoch": 18,
+          "perplexity": 25.535052
+        },
+        {
+          "epoch": 19,
+          "perplexity": 25.296066
+        },
+        {
+          "epoch": 20,
+          "perplexity": 25.118529
+        },
+        {
+          "epoch": 21,
+          "perplexity": 24.947539
+        },
+        {
+          "epoch": 22,
+          "perplexity": 24.820509
+        },
+        {
+          "epoch": 23,
+          "perplexity": 24.692492
+        },
+        {
+          "epoch": 24,
+          "perplexity": 24.648171
+        },
+        {
+          "epoch": 25,
+          "perplexity": 24.611076
+        },
+        {
+          "epoch": 26,
+          "perplexity": 24.520274
+        },
+        {
+          "epoch": 27,
+          "perplexity": 24.503182
+        },
+        {
+          "epoch": 28,
+          "perplexity": 24.503927
+        },
+        {
+          "epoch": 29,
+          "perplexity": 24.498159
+        },
+        {
+          "epoch": 30,
+          "perplexity": 24.498617
+        }
+      ]
+    },
+    {
+      "split": "TinyStories 30k",
+      "label": "Standard attention (2 blocks)",
+      "model": "attention",
+      "run": "run_Method_53",
+      "local_checkpoint": "Research/results/run_Method_53/checkpoint_final_epoch029.pt",
+      "parameters": 20243665,
+      "checkpoint_validation": {
+        "loss_nats_per_token": 2.64687,
+        "perplexity": 14.10987,
+        "top1_accuracy": 0.45494,
+        "top5_accuracy": 0.72018
+      },
+      "logged_validation_history": [
+        {
+          "epoch": 1,
+          "perplexity": 27.298228
+        },
+        {
+          "epoch": 2,
+          "perplexity": 21.178469
+        },
+        {
+          "epoch": 3,
+          "perplexity": 19.670136
+        },
+        {
+          "epoch": 4,
+          "perplexity": 18.686019
+        },
+        {
+          "epoch": 5,
+          "perplexity": 18.080844
+        },
+        {
+          "epoch": 6,
+          "perplexity": 17.50032
+        },
+        {
+          "epoch": 7,
+          "perplexity": 17.277552
+        },
+        {
+          "epoch": 8,
+          "perplexity": 16.69935
+        },
+        {
+          "epoch": 9,
+          "perplexity": 16.586911
+        },
+        {
+          "epoch": 10,
+          "perplexity": 16.318419
+        },
+        {
+          "epoch": 11,
+          "perplexity": 16.037095
+        },
+        {
+          "epoch": 12,
+          "perplexity": 15.852295
+        },
+        {
+          "epoch": 13,
+          "perplexity": 15.682469
+        },
+        {
+          "epoch": 14,
+          "perplexity": 15.52447
+        },
+        {
+          "epoch": 15,
+          "perplexity": 15.388233
+        },
+        {
+          "epoch": 16,
+          "perplexity": 15.190286
+        },
+        {
+          "epoch": 17,
+          "perplexity": 15.086855
+        },
+        {
+          "epoch": 18,
+          "perplexity": 14.899273
+        },
+        {
+          "epoch": 19,
+          "perplexity": 14.807007
+        },
+        {
+          "epoch": 20,
+          "perplexity": 14.645416
+        },
+        {
+          "epoch": 21,
+          "perplexity": 14.493235
+        },
+        {
+          "epoch": 22,
+          "perplexity": 14.422493
+        },
+        {
+          "epoch": 23,
+          "perplexity": 14.293718
+        },
+        {
+          "epoch": 24,
+          "perplexity": 14.217867
+        },
+        {
+          "epoch": 25,
+          "perplexity": 14.180557
+        },
+        {
+          "epoch": 26,
+          "perplexity": 14.106317
+        },
+        {
+          "epoch": 27,
+          "perplexity": 14.089381
+        },
+        {
+          "epoch": 28,
+          "perplexity": 14.074494
+        },
+        {
+          "epoch": 29,
+          "perplexity": 14.070685
+        },
+        {
+          "epoch": 30,
+          "perplexity": 14.070781
+        }
+      ]
+    },
+    {
+      "split": "TinyStories 30k",
+      "label": "Masked linear mixer",
+      "model": "masked-linear",
+      "run": "run_Method_52",
+      "local_checkpoint": "Research/results/run_Method_52/checkpoint_final_epoch028.pt",
+      "parameters": 20024529,
+      "checkpoint_validation": {
+        "loss_nats_per_token": 2.69893,
+        "perplexity": 14.8638,
+        "top1_accuracy": 0.44522,
+        "top5_accuracy": 0.71062
+      },
+      "logged_validation_history": [
+        {
+          "epoch": 1,
+          "perplexity": 27.10512
+        },
+        {
+          "epoch": 2,
+          "perplexity": 21.316731
+        },
+        {
+          "epoch": 3,
+          "perplexity": 19.928816
+        },
+        {
+          "epoch": 4,
+          "perplexity": 19.059343
+        },
+        {
+          "epoch": 5,
+          "perplexity": 18.500839
+        },
+        {
+          "epoch": 6,
+          "perplexity": 17.973448
+        },
+        {
+          "epoch": 7,
+          "perplexity": 17.81493
+        },
+        {
+          "epoch": 8,
+          "perplexity": 17.314635
+        },
+        {
+          "epoch": 9,
+          "perplexity": 17.137103
+        },
+        {
+          "epoch": 10,
+          "perplexity": 16.849497
+        },
+        {
+          "epoch": 11,
+          "perplexity": 16.597547
+        },
+        {
+          "epoch": 12,
+          "perplexity": 16.398726
+        },
+        {
+          "epoch": 13,
+          "perplexity": 16.234497
+        },
+        {
+          "epoch": 14,
+          "perplexity": 16.066833
+        },
+        {
+          "epoch": 15,
+          "perplexity": 15.963244
+        },
+        {
+          "epoch": 16,
+          "perplexity": 15.747319
+        },
+        {
+          "epoch": 17,
+          "perplexity": 15.66805
+        },
+        {
+          "epoch": 18,
+          "perplexity": 15.481177
+        },
+        {
+          "epoch": 19,
+          "perplexity": 15.424593
+        },
+        {
+          "epoch": 20,
+          "perplexity": 15.240823
+        },
+        {
+          "epoch": 21,
+          "perplexity": 15.118945
+        },
+        {
+          "epoch": 22,
+          "perplexity": 15.044772
+        },
+        {
+          "epoch": 23,
+          "perplexity": 14.926478
+        },
+        {
+          "epoch": 24,
+          "perplexity": 14.841551
+        },
+        {
+          "epoch": 25,
+          "perplexity": 14.807591
+        },
+        {
+          "epoch": 26,
+          "perplexity": 14.746307
+        },
+        {
+          "epoch": 27,
+          "perplexity": 14.732417
+        },
+        {
+          "epoch": 28,
+          "perplexity": 14.713686
+        },
+        {
+          "epoch": 29,
+          "perplexity": 14.71208
+        }
+      ]
+    },
+    {
+      "split": "TinyStories 30k",
+      "label": "Separable 2D FFT mixer",
+      "model": "fft2d",
+      "run": "run_2025-10-14_16-25-42",
+      "local_checkpoint": "Research/results/run_2025-10-14_16-25-42/checkpoint_final_epoch028.pt",
+      "parameters": 19949201,
+      "checkpoint_validation": {
+        "loss_nats_per_token": 2.71942,
+        "perplexity": 15.17151,
+        "top1_accuracy": 0.44246,
+        "top5_accuracy": 0.70817
+      },
+      "logged_validation_history": [
+        {
+          "epoch": 1,
+          "perplexity": 28.076496
+        },
+        {
+          "epoch": 2,
+          "perplexity": 21.86294
+        },
+        {
+          "epoch": 3,
+          "perplexity": 20.459329
+        },
+        {
+          "epoch": 4,
+          "perplexity": 19.612668
+        },
+        {
+          "epoch": 5,
+          "perplexity": 18.976544
+        },
+        {
+          "epoch": 6,
+          "perplexity": 18.398878
+        },
+        {
+          "epoch": 7,
+          "perplexity": 18.166596
+        },
+        {
+          "epoch": 8,
+          "perplexity": 17.676993
+        },
+        {
+          "epoch": 9,
+          "perplexity": 17.563855
+        },
+        {
+          "epoch": 10,
+          "perplexity": 17.261004
+        },
+        {
+          "epoch": 11,
+          "perplexity": 16.970426
+        },
+        {
+          "epoch": 12,
+          "perplexity": 16.802824
+        },
+        {
+          "epoch": 13,
+          "perplexity": 16.611851
+        },
+        {
+          "epoch": 14,
+          "perplexity": 16.411273
+        },
+        {
+          "epoch": 15,
+          "perplexity": 16.276863
+        },
+        {
+          "epoch": 16,
+          "perplexity": 16.114906
+        },
+        {
+          "epoch": 17,
+          "perplexity": 15.998631
+        },
+        {
+          "epoch": 18,
+          "perplexity": 15.81196
+        },
+        {
+          "epoch": 19,
+          "perplexity": 15.739241
+        },
+        {
+          "epoch": 20,
+          "perplexity": 15.57623
+        },
+        {
+          "epoch": 21,
+          "perplexity": 15.420588
+        },
+        {
+          "epoch": 22,
+          "perplexity": 15.341404
+        },
+        {
+          "epoch": 23,
+          "perplexity": 15.246153
+        },
+        {
+          "epoch": 24,
+          "perplexity": 15.150697
+        },
+        {
+          "epoch": 25,
+          "perplexity": 15.11817
+        },
+        {
+          "epoch": 26,
+          "perplexity": 15.046374
+        },
+        {
+          "epoch": 27,
+          "perplexity": 15.032811
+        },
+        {
+          "epoch": 28,
+          "perplexity": 15.013731
+        },
+        {
+          "epoch": 29,
+          "perplexity": 15.016874
+        }
+      ]
+    }
+  ]
+}

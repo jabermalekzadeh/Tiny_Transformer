@@ -1,1 +1,18 @@
+.DS_Store
+.venv/
 venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local experiment inputs and outputs
+/data/
+/runs/
+*.pt
+*.pth
+*.safetensors
+
+# Local research archive. Already tracked notebooks remain in Git.
+/Research/*
+/Transformer_Tokens.py
