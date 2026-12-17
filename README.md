@@ -2,6 +2,8 @@
 
 Tiny Transformer is a PyTorch study of alternative ways to mix past tokens in an autoregressive language model. It began with a next-word predictor trained on 11 sentences and grew into a comparison of standard self-attention, learned causal matrices, complex-valued mixing, and FFT convolution on TinyStories.
 
+[Technical note on causal FFT convolution](docs/causal-fft-convolution.md)
+
 ## Results
 
 On the 10k TinyStories subset, the complex-valued mixer improved validation perplexity from **25.17 to 24.49** at a similar parameter count. On the 30k subset, standard attention scored **14.11**, followed by masked linear mixing at **14.86** and 2D FFT convolution at **15.17**.
